@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار مهارات اللغة العربية - ضع دائرة (٤٠ سؤال)</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "Tahoma", "Arial", sans-serif;
+      background: linear-gradient(135deg, #020617, #111827);
+      color: #e5e7eb;
+      min-height: 100vh;
+    }
+
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #facc15;
+      margin-bottom: 0.4rem;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5f5;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.95);
+      border-radius: 1.1rem;
+      padding: 1.1rem;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .info {
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease,
+        background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #facc15;
+      color: #111827;
+      box-shadow: 0 6px 18px rgba(250, 204, 21, 0.35);
+      font-weight: 600;
+    }
+
+    .btn-secondary {
+      background: rgba(31, 41, 55, 0.9);
+      color: #e5e7eb;
+      border: 1px solid #4b5563;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .questions {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .question-card {
+      border-radius: 0.9rem;
+      padding: 0.8rem 0.9rem;
+      background: radial-gradient(circle at top, #020617, #020617 40%, #030712);
+      border: 1px solid rgba(75, 85, 99, 0.8);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.45rem;
+      gap: 0.5rem;
+    }
+
+    .q-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .q-topic {
+      font-size: 0.7rem;
+      color: #9ca3af;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(55, 65, 81, 0.9);
+    }
+
+    .q-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 0.6rem;
+    }
+
+    .choices {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .choice {
+      border-radius: 999px;
+      border: 1px solid #4b5563;
+      padding: 0.35rem 0.55rem;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: background 0.12s ease, transform 0.05s ease,
+        border-color 0.12s ease, box-shadow 0.12s ease;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .choice:hover {
+      transform: translateY(-1px);
+      border-color: #e5e7eb;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+    }
+
+    .choice-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2px solid #6b7280;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+    }
+
+    .choice-text {
+      flex: 1;
+    }
+
+    .choice.correct {
+      background: rgba(34, 197, 94, 0.18);
+      border-color: #22c55e;
+    }
+
+    .choice.correct .choice-circle {
+      border-color: #22c55e;
+      background: #22c55e;
+      color: #022c22;
+    }
+
+    .choice.incorrect {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: #f97373;
+    }
+
+    .choice.incorrect .choice-circle {
+      border-color: #f97373;
+      background: #f97373;
+      color: #450a0a;
+    }
+
+    .feedback {
+      margin-top: 0.35rem;
+      font-size: 0.82rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .feedback.correct {
+      background: rgba(22, 163, 74, 0.15);
+      color: #bbf7d0;
+      border: 1px solid rgba(22, 163, 74, 0.6);
+    }
+
+    .feedback.incorrect {
+      background: rgba(185, 28, 28, 0.15);
+      color: #fecaca;
+      border: 1px solid rgba(185, 28, 28, 0.7);
+    }
+
+    .feedback small {
+      color: #e5e7eb;
+    }
+
+    footer {
+      margin-top: 1.6rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 0.8rem;
+      }
+
+      .q-title {
+        font-size: 0.9rem;
+      }
+
+      .q-text {
+        font-size: 0.86rem;
+      }
+
+      .choice {
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>اختبار تفاعلي - مهارات اللغة العربية</h1>
+      <p>أسئلة "ضع دائرة" من دروس: المبتدأ والخبر، إن وأخواتها، كان وأخواتها، الفاعل، نائب الفاعل (٤٠ سؤالًا)</p>
+    </header>
+
+    <section class="card">
+      <div class="top-controls">
+        <div class="info">
+          ✨ اضغط على الخيار الذي تراه صحيحًا، وسيظهر لك التصحيح مباشرة.<br />
+          يمكن إعادة المحاولة بالضغط على زر "إعادة تعيين الإجابات".
+        </div>
+        <div>
+          <button class="btn btn-secondary" id="resetBtn">🔁 إعادة تعيين الإجابات</button>
+        </div>
+      </div>
+
+      <div class="questions" id="questionsContainer">
+        <!-- سيتم توليد الأسئلة هنا بالجافاسكربت -->
+      </div>
+    </section>
+
+    <footer>
+      من إعداد قيس طلال الجازي &mdash; يمكنك إضافة أو تعديل الأسئلة من مصفوفة <code>questions</code> 🎓
+    </footer>
+  </div>
+
+  <script>
+    // مصفوفة الأسئلة: الآن ٤٠ سؤال
+    const questions = [
+      // 1–5 المبتدأ والخبر
+      {
+        id: 1,
+        topic: "المبتدأ والخبر",
+        text: "المبتدأ في القاعدة النحوية هو:",
+        choices: [
+          { text: "فعل مرفوع يدل على من قام بالفعل", correct: false },
+          {
+            text: "اسم مرفوع يقع في أول الجملة غالبًا ونتحدث عنه",
+            correct: true,
+          },
+          { text: "اسم منصوب يسبق الخبر دائمًا", correct: false },
+          { text: "اسم مجرور لا محل له من الإعراب", correct: false },
+        ],
+        explanation: "المبتدأ: اسم مرفوع، غالبًا في أول الجملة، نُخبِر عنه بالخبر.",
+      },
+      {
+        id: 2,
+        topic: "المبتدأ والخبر",
+        text: "الجملة: «العِلمُ نافعٌ» نوع الخبر فيها:",
+        choices: [
+          { text: "خبر شبه جملة", correct: false },
+          { text: "خبر جملة فعلية", correct: false },
+          { text: "خبر جملة اسمية", correct: false },
+          { text: "خبر مفرد", correct: true },
+        ],
+        explanation: "«نافعٌ» كلمة واحدة مرفوعة، فهي خبر مفرد.",
+      },
+      {
+        id: 3,
+        topic: "المبتدأ والخبر",
+        text: "أيّ الجمل الآتية تقدَّم فيها الخبر وجوبًا؟",
+        choices: [
+          { text: "الطالبُ مجتهدٌ.", correct: false },
+          { text: "في البيتِ أولادٌ.", correct: true },
+          { text: "المعلمُ في الصفِّ.", correct: false },
+          { text: "الصديقُ عندي.", correct: false },
+        ],
+        explanation: "في «في البيتِ أولادٌ» الخبر شبه جملة متقدّم على مبتدأ نكرة مؤخرة (أولادٌ).",
+      },
+      {
+        id: 4,
+        topic: "المبتدأ والخبر",
+        text: "يجوز أن يأتي المبتدأ نكرة إذا:",
+        choices: [
+          { text: "سبق بنفي أو استفهام", correct: true },
+          { text: "كان دائمًا مجردًا من أي قرينة", correct: false },
+          { text: "جاء بعد خبر معرفة", correct: false },
+          { text: "كان مجرورًا بحرف الجر", correct: false },
+        ],
+        explanation: "من مواضع جواز الابتداء بالنكرة: إذا سبقت بنفي أو استفهام مثل: «هل رجلٌ في البيت؟».",
+      },
+      {
+        id: 5,
+        topic: "المبتدأ والخبر",
+        text: "في الجملة: «أمامَ البيتِ شجرةٌ»، المبتدأ هو:",
+        choices: [
+          { text: "أمامَ", correct: false },
+          { text: "البيتِ", correct: false },
+          { text: "شجرةٌ", correct: true },
+          { text: "أمامَ البيتِ شجرةٌ", correct: false },
+        ],
+        explanation: "«أمام البيتِ» شبه جملة في محل خبر مقدَّم، و«شجرةٌ» مبتدأ مؤخر مرفوع.",
+      },
+
+      // 6–10 إن وأخواتها وكان وأخواتها
+      {
+        id: 6,
+        topic: "إن وأخواتها",
+        text: "دخول «إنَّ» على الجملة الاسمية يؤدّي إلى:",
+        choices: [
+          { text: "رفع المبتدأ والخبر", correct: false },
+          { text: "نصب المبتدأ ورفع الخبر", correct: true },
+          { text: "نصب المبتدأ والخبر", correct: false },
+          { text: "رفع المبتدأ ونصب الخبر", correct: false },
+        ],
+        explanation: "إنَّ وأخواتها تنصب المبتدأ (اسمها) وترفع الخبر (خبرها).",
+      },
+      {
+        id: 7,
+        topic: "إن وأخواتها",
+        text: "«لعلَّ» من أخوات إنَّ وتفيد غالبًا:",
+        choices: [
+          { text: "الترجّي أو التوقّع", correct: true },
+          { text: "التمنّي", correct: false },
+          { text: "الاستدراك", correct: false },
+          { text: "التشبيه", correct: false },
+        ],
+        explanation: "لعلَّ: تفيد الترجّي (رجاء حصول الشيء) أو التوقّع.",
+      },
+      {
+        id: 8,
+        topic: "إن وأخواتها",
+        text: "في الجملة: «إنَّ الطالبَ المجتهدَ محبوبٌ»، إعراب كلمة «الطالبَ» هو:",
+        choices: [
+          { text: "مبتدأ مرفوع", correct: false },
+          { text: "اسم إنَّ منصوب وعلامة نصبه الفتحة", correct: true },
+          { text: "خبر إنَّ مرفوع بالضمة", correct: false },
+          { text: "مفعول به منصوب", correct: false },
+        ],
+        explanation: "«الطالبَ» اسم إنَّ منصوب، و«محبوبٌ» خبر إنَّ مرفوع.",
+      },
+      {
+        id: 9,
+        topic: "كان وأخواتها",
+        text: "«كانَ الجوُّ جميلًا» الجملة السابقة:",
+        choices: [
+          { text: "جملة اسمية بلا ناسخ", correct: false },
+          { text: "جملة فعلية، كان فعل تامّ", correct: false },
+          {
+            text: "جملة فعلية ناسخة: كان فعل ناقص يرفع الاسم وينصب الخبر",
+            correct: true,
+          },
+          { text: "جملة فعلية، الجوُّ مفعول به", correct: false },
+        ],
+        explanation: "كان وأخواتها أفعال ناقصة: ترفع الاسم (اسمها) وتنصب الخبر.",
+      },
+      {
+        id: 10,
+        topic: "كان وأخواتها",
+        text: "في «أصبحَ الطالبُ نشيطًا»، إعراب «نشيطًا» هو:",
+        choices: [
+          { text: "خبر أصبح مرفوع", correct: false },
+          { text: "مفعول به منصوب", correct: false },
+          { text: "خبر أصبح منصوب بالفتحة", correct: true },
+          { text: "حال منصوبة", correct: false },
+        ],
+        explanation: "خبر كان وأخواتها يكون منصوبًا، وهنا «نشيطًا» خبر أصبح منصوب.",
+      },
+
+      // 11–15 الفاعل
+      {
+        id: 11,
+        topic: "الفاعل",
+        text: "الفاعل في القاعدة النحوية هو:",
+        choices: [
+          {
+            text: "اسم مرفوع يدل على من وقع عليه الفعل",
+            correct: false,
+          },
+          {
+            text: "اسم مرفوع يدل على من قام بالفعل أو اتصف به",
+            correct: true,
+          },
+          {
+            text: "اسم منصوب يأتي بعد الفعل مباشرة",
+            correct: false,
+          },
+          {
+            text: "كل اسم يأتي بعد المبتدأ",
+            correct: false,
+          },
+        ],
+        explanation: "الفاعل: اسم مرفوع يدل على من قام بالفعل أو اتصف به.",
+      },
+      {
+        id: 12,
+        topic: "الفاعل",
+        text: "في الجملة: «قرأَ الطالبُ الدرسَ»، الفاعل هو:",
+        choices: [
+          { text: "قرأَ", correct: false },
+          { text: "الطالبُ", correct: true },
+          { text: "الدرسَ", correct: false },
+          { text: "قرأَ الطالبُ", correct: false },
+        ],
+        explanation: "الطالبُ: اسم مرفوع، وهو الذي قام بالفعل، فهو الفاعل.",
+      },
+      {
+        id: 13,
+        topic: "الفاعل",
+        text: "أيُّ الجمل الآتية فاعلها ضمير مستتر؟",
+        choices: [
+          { text: "حضرَ الطلّابُ.", correct: false },
+          { text: "نجحتُ في الامتحان.", correct: false },
+          { text: "تنجحُ بإذن الله.", correct: true },
+          { text: "سافرَ عليٌّ.", correct: false },
+        ],
+        explanation: "في «تنجحُ بإذن الله» الفاعل ضمير مستتر تقديره «أنتَ/أنتِ».",
+      },
+      {
+        id: 14,
+        topic: "الفاعل",
+        text: "في الجملة: «سُمِعَ الأذانُ» من ناحية الإعراب:",
+        choices: [
+          { text: "الأذانُ فاعل مرفوع", correct: false },
+          { text: "الأذانُ نائب فاعل مرفوع", correct: true },
+          { text: "الأذانُ مفعول به منصوب", correct: false },
+          { text: "الأذانُ مبتدأ مرفوع", correct: false },
+        ],
+        explanation: "الفعل مبني للمجهول «سُمِعَ»، وما بعده مرفوع يُسمّى نائب فاعل.",
+      },
+      {
+        id: 15,
+        topic: "نائب الفاعل",
+        text: "في الفعل الماضي المبني للمجهول مثل «كُتِبَ»، تكون حركاته:",
+        choices: [
+          { text: "يُضم أوله ويُكسر ما قبل آخره", correct: true },
+          { text: "يُفتح أوله ويُضم ما قبل آخره", correct: false },
+          { text: "يُكسر أوله ويُفتح ما قبل آخره", correct: false },
+          { text: "يُسكَّن أوله ويُكسر الحرف الأخير", correct: false },
+        ],
+        explanation: "قاعدة الماضي المبني للمجهول: يُضم أوله ويُكسر ما قبل آخره مثل «كُتِبَ، قِيلَ».",
+      },
+
+      // 16–20 نائب الفاعل
+      {
+        id: 16,
+        topic: "نائب الفاعل",
+        text: "في المضارع المبني للمجهول مثل «يُكتَبُ»، تكون حركاته:",
+        choices: [
+          { text: "يُضم أوله ويُفتح ما قبل آخره", correct: true },
+          { text: "يُفتح أوله ويُضم ما قبل آخره", correct: false },
+          { text: "يُكسر أوله ويُكسر ما قبل آخره", correct: false },
+          { text: "يُضم أوله ويُكسر ما قبل آخره", correct: false },
+        ],
+        explanation: "الأصل في المضارع المبني للمجهول: يُضم أوله ويُفتح ما قبل آخره: «يُكتَبُ، يُحفَظُ».",
+      },
+      {
+        id: 17,
+        topic: "نائب الفاعل",
+        text: "نائب الفاعل يكون في الأصل غالبًا:",
+        choices: [
+          { text: "مبتدأ", correct: false },
+          { text: "مفعولًا به", correct: true },
+          { text: "خبرًا", correct: false },
+          { text: "حالًا", correct: false },
+        ],
+        explanation: "غالبًا ما يتحوّل المفعول به بعد حذف الفاعل إلى نائب فاعل.",
+      },
+      {
+        id: 18,
+        topic: "نائب الفاعل",
+        text: "أيّ الجمل الآتية مبنية للمجهول وفيها نائب فاعل اسم ظاهر؟",
+        choices: [
+          { text: "شَرِبَ الطفلُ الحليبَ.", correct: false },
+          { text: "شُرِبَ الحليبُ.", correct: true },
+          { text: "شُرِبَ في الكوبِ.", correct: false },
+          { text: "يَشرَبُ الطفلُ الحليبَ.", correct: false },
+        ],
+        explanation: "«شُرِبَ الحليبُ»: الفعل مبني للمجهول، و«الحليبُ» نائب فاعل مرفوع.",
+      },
+      {
+        id: 19,
+        topic: "نائب الفاعل",
+        text: "في الجملة: «يُستفادُ من العلمِ»، نائب الفاعل هو:",
+        choices: [
+          { text: "ضمير مستتر", correct: true },
+          { text: "العلمِ", correct: false },
+          { text: "يُستفادُ", correct: false },
+          { text: "لا يوجد نائب فاعل", correct: false },
+        ],
+        explanation: "نائب الفاعل هنا ضمير مستتر تقديره «هو»، و«من العلمِ» جار ومجرور متعلّقان بالفعل.",
+      },
+      {
+        id: 20,
+        topic: "نائب الفاعل",
+        text: "حوِّل: «كتبَ الطالبُ الدرسَ» إلى صيغة المجهول الصحيحة:",
+        choices: [
+          { text: "كُتِبَ الطالبُ الدرسَ", correct: false },
+          { text: "كُتِبَ الدرسُ", correct: true },
+          { text: "كُتِبَ الدرسَ", correct: false },
+          { text: "يُكتَبُ الطالبُ الدرسُ", correct: false },
+        ],
+        explanation: "الصواب: «كُتِبَ الدرسُ» بحذف الفاعل، ورفع المفعول به ليصبح نائب فاعل.",
+      },
+
+      // ===== أسئلة إضافية 21–40 =====
+
+      // 21–24 المبتدأ والخبر
+      {
+        id: 21,
+        topic: "المبتدأ والخبر",
+        text: "في الجملة: «لكلِّ مجتهدٍ نصيبٌ»، الخبر هو:",
+        choices: [
+          { text: "لكلِّ", correct: false },
+          { text: "مجتهدٍ", correct: false },
+          { text: "لكلِّ مجتهدٍ", correct: true },
+          { text: "نصيبٌ", correct: false },
+        ],
+        explanation: "«لكلِّ مجتهدٍ» جار ومجرور في محل خبر مقدَّم، و«نصيبٌ» مبتدأ مؤخر.",
+      },
+      {
+        id: 22,
+        topic: "المبتدأ والخبر",
+        text: "نوع الخبر في: «الطالبُ خُلُقُهُ حسنٌ» هو:",
+        choices: [
+          { text: "خبر مفرد", correct: false },
+          { text: "خبر جملة فعلية", correct: false },
+          { text: "خبر جملة اسمية", correct: true },
+          { text: "خبر شبه جملة", correct: false },
+        ],
+        explanation: "«خُلُقُهُ حسنٌ» جملة اسمية في محل رفع خبر المبتدأ «الطالبُ».",
+      },
+      {
+        id: 23,
+        topic: "المبتدأ والخبر",
+        text: "في: «في الحديقةِ طفلٌ يلعبُ»، أفضل تحليل هو:",
+        choices: [
+          {
+            text: "في الحديقةِ: مبتدأ، طفلٌ يلعبُ: خبر",
+            correct: false,
+          },
+          {
+            text: "في الحديقةِ: خبر مقدَّم، طفلٌ: مبتدأ مؤخر، يلعبُ: جملة حال",
+            correct: false,
+          },
+          {
+            text: "في الحديقةِ: خبر مقدَّم، طفلٌ يلعبُ: مبتدأ مؤخر مع جملته",
+            correct: true,
+          },
+          {
+            text: "كل الجملة فعلية لا مبتدأ فيها",
+            correct: false,
+          },
+        ],
+        explanation: "شبه الجملة «في الحديقةِ» خبر متقدّم، و«طفلٌ يلعبُ» في قوة المبتدأ المؤخر.",
+      },
+      {
+        id: 24,
+        topic: "المبتدأ والخبر",
+        text: "أيّ الجمل الآتية لا يجوز فيها تقديم الخبر على المبتدأ؟",
+        choices: [
+          { text: "في الصفِّ طالبٌ.", correct: false },
+          { text: "على الطاولةِ كتابٌ.", correct: false },
+          { text: "العلمُ نورٌ.", correct: true },
+          { text: "عندَ زيدٍ ضيفٌ.", correct: false },
+        ],
+        explanation: "في الجملة العادية «العلمُ نورٌ» الأصل بقاء المبتدأ أولًا ولا يتقدّم الخبر بلا سبب.",
+      },
+
+      // 25–28 إن وأخواتها / كان وأخواتها
+      {
+        id: 25,
+        topic: "إن وأخواتها",
+        text: "«كأنَّ» من أخوات إنَّ وتفيد:",
+        choices: [
+          { text: "التمنّي", correct: false },
+          { text: "الاستدراك", correct: false },
+          { text: "الترجّي", correct: false },
+          { text: "التشبيه", correct: true },
+        ],
+        explanation: "«كأنَّ» حرف ناسخ يفيد التشبيه مثل: «كأنَّ القمرَ وجهُها».",
+      },
+      {
+        id: 26,
+        topic: "إن وأخواتها",
+        text: "في: «لكنَّ العلمَ نافِعٌ»، إعراب «العلمَ» هو:",
+        choices: [
+          { text: "مبتدأ مرفوع", correct: false },
+          { text: "اسم لكنَّ منصوب", correct: true },
+          { text: "خبر لكنَّ مرفوع", correct: false },
+          { text: "مفعول به منصوب", correct: false },
+        ],
+        explanation: "«العلمَ» اسم لكنَّ منصوب، و«نافعٌ» خبرها مرفوع.",
+      },
+      {
+        id: 27,
+        topic: "كان وأخواتها",
+        text: "تعمل «كان وأخواتها» في الجملة الاسمية عملًا يلخّصه القول:",
+        choices: [
+          { text: "تنصب المبتدأ وترفع الخبر", correct: false },
+          { text: "ترفع المبتدأ والخبر معًا", correct: false },
+          { text: "ترفع الاسم وتنصب الخبر", correct: true },
+          { text: "تنصب الاسم وتنصب الخبر", correct: false },
+        ],
+        explanation: "قاعدة كان وأخواتها: ترفع الاسم (اسمها) وتنصب الخبر (خبرها).",
+      },
+      {
+        id: 28,
+        topic: "كان وأخواتها",
+        text: "في: «ما زال الطالبُ مجتهدًا»، «ما زال» تدل غالبًا على:",
+        choices: [
+          { text: "ابتداء الفعل", correct: false },
+          { text: "الاستمرار", correct: true },
+          { text: "التحوّل والتغيّر", correct: false },
+          { text: "الرجاء", correct: false },
+        ],
+        explanation: "«ما زال» من أفعال الاستمرار، تدل على استمرار الصفة: ما زال مجتهدًا.",
+      },
+
+      // 29–32 الفاعل
+      {
+        id: 29,
+        topic: "الفاعل",
+        text: "في الجملة: «جاءَ إلى الجامعةِ طلابٌ»، الفاعل هو:",
+        choices: [
+          { text: "جاءَ", correct: false },
+          { text: "الجامعةِ", correct: false },
+          { text: "إلى الجامعةِ", correct: false },
+          { text: "طلابٌ", correct: true },
+        ],
+        explanation: "الفاعل هنا «طلابٌ» مرفوع، وما قبله جار ومجرور متعلّق بالفعل.",
+      },
+      {
+        id: 30,
+        topic: "الفاعل",
+        text: "أيُّ الجمل الآتية فاعلها اسم ظاهر؟",
+        choices: [
+          { text: "ذهبتُ إلى المدرسةِ.", correct: false },
+          { text: "يسافرونَ غدًا.", correct: false },
+          { text: "قرأَ خالدٌ الكتابَ.", correct: true },
+          { text: "تنجحينَ في الاختبار.", correct: false },
+        ],
+        explanation: "في «قرأَ خالدٌ الكتابَ» الفاعل اسم ظاهر وهو «خالدٌ».",
+      },
+      {
+        id: 31,
+        topic: "الفاعل",
+        text: "الفاعل من حيث الإعراب يكون دائمًا:",
+        choices: [
+          { text: "منصوبًا", correct: false },
+          { text: "مجرورًا", correct: false },
+          { text: "مجزومًا", correct: false },
+          { text: "مرفوعًا", correct: true },
+        ],
+        explanation: "الفاعل حكمه الإعرابي الثبات على الرفع، سواءً بالضمة أو النيابة عنها.",
+      },
+      {
+        id: 32,
+        topic: "الفاعل",
+        text: "في: «لن ينجحَ الكسولُ»، الفاعل هو:",
+        choices: [
+          { text: "لن", correct: false },
+          { text: "ينجحَ", correct: false },
+          { text: "الكسولُ", correct: true },
+          { text: "لا يوجد فاعل", correct: false },
+        ],
+        explanation: "الفعل «ينجحَ» فاعله «الكسولُ» مرفوع بالضمة.",
+      },
+
+      // 33–36 نائب الفاعل
+      {
+        id: 33,
+        topic: "نائب الفاعل",
+        text: "في: «فُتِحَ البابُ»، إعراب «البابُ» هو:",
+        choices: [
+          { text: "فاعل مرفوع", correct: false },
+          { text: "مبتدأ مرفوع", correct: false },
+          { text: "نائب فاعل مرفوع", correct: true },
+          { text: "مفعول به منصوب", correct: false },
+        ],
+        explanation: "الفعل «فُتِحَ» مبني للمجهول، و«البابُ» نائب فاعل مرفوع.",
+      },
+      {
+        id: 34,
+        topic: "نائب الفاعل",
+        text: "في: «جُلِسَ في الحديقةِ»، نائب الفاعل:",
+        choices: [
+          { text: "في الحديقةِ", correct: false },
+          { text: "ضمير مستتر", correct: true },
+          { text: "لا يوجد نائب فاعل", correct: false },
+          { text: "الحديقةِ", correct: false },
+        ],
+        explanation: "نائب الفاعل ضمير مستتر تقديره «هو»، و«في الحديقةِ» ظرف أو جار ومجرور متعلّق بالفعل.",
+      },
+      {
+        id: 35,
+        topic: "نائب الفاعل",
+        text: "أيُّ الجمل الآتية فيها نائب فاعل على صورة جارٍّ ومجرور؟",
+        choices: [
+          { text: "سُمِعَ الأذانُ.", correct: false },
+          { text: "يُستفادُ من الخبرةِ.", correct: true },
+          { text: "هُزِمَ الفريقُ.", correct: false },
+          { text: "كُسِرَ الزجاجُ.", correct: false },
+        ],
+        explanation: "في «يُستفادُ من الخبرةِ» نائب الفاعل ضمير مستتر، وبعض النحاة يجيزون أن يقوم الجار والمجرور مقامه معنى.",
+      },
+      {
+        id: 36,
+        topic: "نائب الفاعل",
+        text: "في: «أُرسِلَتِ الرسالةُ بالبريدِ»، بعد بناء الفعل للمجهول أصبحت «الرسالةُ»:",
+        choices: [
+          { text: "مفعولًا به منصوبًا", correct: false },
+          { text: "نائب فاعل مرفوعًا", correct: true },
+          { text: "مبتدأ مرفوعًا", correct: false },
+          { text: "حالًا منصوبة", correct: false },
+        ],
+        explanation: "المفعول به «الرسالةَ» تحوّل بعد حذف الفاعل إلى نائب فاعل مرفوع «الرسالةُ».",
+      },
+
+      // 37–40 مراجعة شاملة
+      {
+        id: 37,
+        topic: "مراجعة شاملة",
+        text: "في: «إنَّ الصبرَ جميلٌ»، نوع الجملة بعد دخول «إنَّ» هو:",
+        choices: [
+          { text: "جملة فعلية ناسخة", correct: false },
+          { text: "جملة اسمية منسوخة بإنَّ", correct: true },
+          { text: "جملة فعلية مبنية للمجهول", correct: false },
+          { text: "لا تُعَدُّ جملةً تامة", correct: false },
+        ],
+        explanation: "أصبحت الجملة الاسمية «الصبرُ جميلٌ» منسوخة بإنَّ: اسم إنَّ وخبرها.",
+      },
+      {
+        id: 38,
+        topic: "مراجعة شاملة",
+        text: "رتّب زمن الأحداث: «كانَ الجوُّ باردًا، ثم أصبحَ لطيفًا» أيهما يصف الحال المتأخّر؟",
+        choices: [
+          { text: "كانَ الجوُّ باردًا", correct: false },
+          { text: "أصبحَ لطيفًا", correct: true },
+          { text: "كلاهما للماضي البعيد فقط", correct: false },
+          { text: "الجملة لا تدل على زمن", correct: false },
+        ],
+        explanation: "«أصبحَ» تدل على انتقال الحال من البرد إلى اللطف في زمن تالٍ لـ«كانَ».",
+      },
+      {
+        id: 39,
+        topic: "مراجعة شاملة",
+        text: "في: «كانَ الطالبُ قد قرأَ الدرسَ»، الفاعل في جملة «قرأَ الدرسَ» هو:",
+        choices: [
+          { text: "الطالبُ ضمير مستتر يعود عليه", correct: true },
+          { text: "الدرسَ", correct: false },
+          { text: "كانَ", correct: false },
+          { text: "لا يوجد فاعل", correct: false },
+        ],
+        explanation: "«قرأَ» فعل ماضٍ، وفاعله ضمير مستتر تقديره «هو» يعود على «الطالبُ».",
+      },
+      {
+        id: 40,
+        topic: "مراجعة شاملة",
+        text: "أيُّ الجمل الآتية فيها ناسخ فعلي ثم ناسخ حرفي (بهذا الترتيب)؟",
+        choices: [
+          { text: "كانَ الجوُّ لطيفًا، إنَّ السماءَ صافيةٌ.", correct: true },
+          { text: "إنَّ الجوَّ لطيفٌ، كانَ السماءُ صافيةً.", correct: false },
+          { text: "كانَ الجوُّ لطيفًا فقط.", correct: false },
+          { text: "إنَّ الجوَّ لطيفٌ فقط.", correct: false },
+        ],
+        explanation: "الناسخ الفعلي: كانَ وأخواتها، والحرفي: إنَّ وأخواتها. الترتيب الصحيح في الجملة الأولى.",
+      },
+    ];
+
+    const questionsContainer = document.getElementById("questionsContainer");
+
+    // إنشاء عناصر السؤال في الصفحة
+    function renderQuestions() {
+      questionsContainer.innerHTML = "";
+
+      questions.forEach((q, index) => {
+        const card = document.createElement("article");
+        card.className = "question-card";
+        card.dataset.qid = q.id;
+
+        const header = document.createElement("div");
+        header.className = "question-header";
+
+        const title = document.createElement("div");
+        title.className = "q-title";
+        title.textContent = `سؤال ${index + 1}`;
+
+        const topic = document.createElement("div");
+        topic.className = "q-topic";
+        topic.textContent = q.topic;
+
+        header.appendChild(title);
+        header.appendChild(topic);
+
+        const text = document.createElement("div");
+        text.className = "q-text";
+        text.textContent = q.text;
+
+        const ul = document.createElement("ul");
+        ul.className = "choices";
+
+        q.choices.forEach((choice, cIndex) => {
+          const li = document.createElement("li");
+          li.className = "choice";
+          li.dataset.correct = choice.correct ? "true" : "false";
+          li.dataset.qid = q.id;
+          li.dataset.index = cIndex;
+
+          const circle = document.createElement("div");
+          circle.className = "choice-circle";
+          // أ، ب، ت، ث
+          circle.textContent = String.fromCharCode(0x0623 + cIndex);
+
+          const span = document.createElement("div");
+          span.className = "choice-text";
+          span.textContent = choice.text;
+
+          li.appendChild(circle);
+          li.appendChild(span);
+
+          li.addEventListener("click", () => handleChoiceClick(q.id, cIndex));
+
+          ul.appendChild(li);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "feedback";
+        feedback.style.display = "none";
+        feedback.id = `feedback-${q.id}`;
+
+        card.appendChild(header);
+        card.appendChild(text);
+        card.appendChild(ul);
+        card.appendChild(feedback);
+
+        questionsContainer.appendChild(card);
+      });
+    }
+
+    // عند الضغط على خيار
+    function handleChoiceClick(qid, choiceIndex) {
+      const question = questions.find((q) => q.id === qid);
+      if (!question) return;
+
+      const card = document.querySelector(`.question-card[data-qid="${qid}"]`);
+      const allChoices = card.querySelectorAll(".choice");
+      const feedback = card.querySelector(".feedback");
+
+      // مسح ألوان المحاولة السابقة
+      allChoices.forEach((c) => {
+        c.classList.remove("correct", "incorrect");
+      });
+
+      const clickedChoice = card.querySelector(
+        `.choice[data-index="${choiceIndex}"]`
+      );
+
+      const isCorrect = question.choices[choiceIndex].correct;
+
+      if (isCorrect) {
+        clickedChoice.classList.add("correct");
+        feedback.className = "feedback correct";
+        feedback.innerHTML = `✅ إجابة صحيحة! <small>${question.explanation}</small>`;
+      } else {
+        clickedChoice.classList.add("incorrect");
+
+        // تلوين الخيار الصحيح أيضًا
+        question.choices.forEach((ch, idx) => {
+          if (ch.correct) {
+            const correctLi = card.querySelector(
+              `.choice[data-index="${idx}"]`
+            );
+            if (correctLi) correctLi.classList.add("correct");
+          }
+        });
+
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = `❌ إجابة خاطئة. <small>الصواب: ${
+          question.choices.find((c) => c.correct).text
+        }<br>${question.explanation}</small>`;
+      }
+
+      feedback.style.display = "inline-flex";
+    }
+
+    // إعادة تعيين كل الإجابات
+    function resetAnswers() {
+      const allChoices = document.querySelectorAll(".choice");
+      const allFeedbacks = document.querySelectorAll(".feedback");
+
+      allChoices.forEach((c) => {
+        c.classList.remove("correct", "incorrect");
+      });
+
+      allFeedbacks.forEach((f) => {
+        f.style.display = "none";
+      });
+    }
+
+    document.getElementById("resetBtn").addEventListener("click", resetAnswers);
+
+    // أول تحميل
+    renderQuestions();
+  </script>
+</body>
+</html>
